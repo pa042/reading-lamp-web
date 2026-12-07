@@ -4,6 +4,7 @@ import { createClient, getUser } from "@/lib/supabase/server";
 import { formatDateJa, formatPageRange } from "@/lib/utils";
 import StatusChip from "@/components/StatusChip";
 import DeleteRecordButton from "@/components/DeleteRecordButton";
+import ShareCardButton from "@/components/ShareCardButton";
 
 export default async function RecordDetailPage({ params }: PageProps<"/detail/[id]">) {
   const { id } = await params;
@@ -25,6 +26,13 @@ export default async function RecordDetailPage({ params }: PageProps<"/detail/[i
     .eq("id", record.book_id)
     .single();
 
+  const [{ data: allRecords }, { data: allBooks }] = await Promise.all([
+    supabase.from("records").select("date").eq("user_id", user!.id),
+    supabase.from("books").select("status").eq("user_id", user!.id),
+  ]);
+  const dates = (allRecords ?? []).map((r) => r.date as string);
+  const doneCount = (allBooks ?? []).filter((b) => b.status === "done").length;
+
   const pageText = formatPageRange(record);
 
   return (
@@ -41,6 +49,16 @@ export default async function RecordDetailPage({ params }: PageProps<"/detail/[i
           {pageText ? ` ・ ${pageText}` : ""}
         </p>
       </header>
+
+      <div className="mb-4">
+        <ShareCardButton
+          kicker={`${formatDateJa(record.date)}の読書`}
+          title={record.book_title}
+          body={record.summary ?? ""}
+          dates={dates}
+          doneCount={doneCount}
+        />
+      </div>
 
       <div
         className="rounded-lg border px-5 py-4.5 mb-4 shadow-[var(--shadow-card)]"

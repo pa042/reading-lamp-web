@@ -1,5 +1,6 @@
 import { createClient, getUser } from "@/lib/supabase/server";
 import TimelineFeed from "@/components/TimelineFeed";
+import HomeNudge from "@/components/HomeNudge";
 import { HomeIcon } from "@/components/NavIcons";
 import type { BookStatus } from "@/lib/types";
 
@@ -18,6 +19,12 @@ export default async function HomePage() {
 
   const bookStatus: Record<string, BookStatus> = {};
   for (const b of books ?? []) bookStatus[b.id as string] = b.status as BookStatus;
+  const doneCount = (books ?? []).filter((b) => b.status === "done").length;
+  const dates = (records ?? []).map((r) => r.date as string);
+  const first = records?.[0];
+  const latest = first
+    ? { book_title: first.book_title as string, summary: (first.summary as string) ?? "", date: first.date as string }
+    : null;
 
   return (
     <section>
@@ -29,6 +36,7 @@ export default async function HomePage() {
         <h1 className="text-2xl font-black mb-2">読んだ記録を振り返る</h1>
         <p className="text-sm text-ink-soft">新しい記録から順に並んでいます。</p>
       </header>
+      <HomeNudge dates={dates} doneCount={doneCount} latest={latest} />
       <TimelineFeed records={records ?? []} bookStatus={bookStatus} />
     </section>
   );
