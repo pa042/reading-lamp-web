@@ -51,6 +51,7 @@ export default function NavSidebar({ streak, email }: { streak: number; email: s
             <Link
               key={link.href}
               href={link.href}
+              prefetch={true}
               className={`flex items-center gap-2.5 rounded px-3 py-2.5 text-sm transition-colors ${
                 active
                   ? "bg-accent-tint text-accent font-bold"

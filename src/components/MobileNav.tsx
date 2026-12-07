@@ -28,6 +28,7 @@ export default function MobileNav() {
           <Link
             key={link.href}
             href={link.href}
+            prefetch={true}
             className={`flex flex-1 flex-col items-center justify-center gap-1 py-2.5 min-h-[56px] text-[11px] active:bg-page ${
               active ? "text-accent font-bold" : "text-ink-soft"
             }`}
