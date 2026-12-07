@@ -43,7 +43,7 @@ export default async function RecordDetailPage({ params }: PageProps<"/detail/[i
       </header>
 
       <div
-        className="rounded border px-5 py-4.5 mb-4"
+        className="rounded-lg border px-5 py-4.5 mb-4 shadow-[var(--shadow-card)]"
         style={{ borderColor: "var(--color-accent)", background: "var(--color-surface)" }}
       >
         <h2 className="text-sm font-bold text-ink-soft mb-2.5">まとめ</h2>
@@ -51,7 +51,7 @@ export default async function RecordDetailPage({ params }: PageProps<"/detail/[i
       </div>
 
       {record.raw_text && (
-        <div className="rounded border border-line bg-surface px-5 py-4.5 mb-4">
+        <div className="rounded-lg border border-line bg-surface px-5 py-4.5 mb-4 shadow-[var(--shadow-card)]">
           <h2 className="text-sm font-bold text-ink-soft mb-2.5">書いたメモ</h2>
           <p className="text-[0.94rem] whitespace-pre-line">{record.raw_text}</p>
         </div>

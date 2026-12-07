@@ -16,7 +16,7 @@ export default function TimelineFeed({
 }) {
   if (records.length === 0) {
     return (
-      <div className="rounded border border-dashed border-line px-5 py-16 text-center flex flex-col items-center gap-2.5">
+      <div className="rounded-lg border border-dashed border-line px-5 py-16 text-center flex flex-col items-center gap-2.5">
         <p className="font-black text-lg">まだ記録がありません</p>
         <p className="text-sm text-ink-soft mb-2">最初の一冊を記録して、タイムラインを灯しましょう。</p>
         <Link href="/new" className="rounded bg-accent text-on-accent font-bold text-sm px-4.5 py-2.5">

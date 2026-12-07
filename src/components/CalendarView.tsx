@@ -72,14 +72,17 @@ export default function CalendarView({
           { label: "最長の連続記録", value: longest },
           { label: "記録した回数", value: records.length },
         ].map((s) => (
-          <div key={s.label} className="rounded border border-line bg-surface px-4 py-4 text-center">
+          <div
+            key={s.label}
+            className="rounded-lg border border-line bg-surface px-4 py-4 text-center shadow-[var(--shadow-card)]"
+          >
             <span className="block font-mono tabular-nums text-2xl font-bold text-accent-bright">{s.value}</span>
             <span className="text-xs text-ink-soft">{s.label}</span>
           </div>
         ))}
       </div>
 
-      <div className="rounded border border-line bg-surface p-4.5">
+      <div className="rounded-lg border border-line bg-surface p-4.5 shadow-[var(--shadow-card)]">
         <div className="flex items-center justify-between mb-3.5">
           <button
             type="button"

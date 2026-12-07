@@ -61,7 +61,7 @@ export default function ShelfView({
       )}
 
       {books.length === 0 && !showForm && (
-        <div className="rounded border border-dashed border-line px-5 py-16 text-center flex flex-col items-center gap-2.5">
+        <div className="rounded-lg border border-dashed border-line px-5 py-16 text-center flex flex-col items-center gap-2.5">
           <p className="font-black text-lg">本棚はまだ空っぽです</p>
           <p className="text-sm text-ink-soft mb-2">気になる本や、今読んでいる本を登録してみましょう。</p>
           <button

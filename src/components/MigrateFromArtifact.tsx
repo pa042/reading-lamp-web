@@ -27,7 +27,7 @@ export default function MigrateFromArtifact() {
   }
 
   return (
-    <div className="rounded border border-line bg-surface p-4">
+    <div className="rounded-lg border border-line bg-surface p-4 shadow-[var(--shadow-card)]">
       <p className="text-sm font-bold mb-1">Claude版の記録を取り込む</p>
       <p className="text-sm text-ink-soft mb-3">
         _backup_from_artifact 内のデータ（本・記録・表紙画像）をこのアカウントに登録します。何度押しても重複登録はされません。

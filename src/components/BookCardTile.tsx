@@ -15,7 +15,7 @@ export default function BookCardTile({
   return (
     <Link
       href={`/book/${book.id}`}
-      className="block rounded border border-line bg-surface p-3.5 transition-colors hover:border-accent"
+      className="block rounded-lg border border-line bg-surface p-3.5 shadow-[var(--shadow-card)] transition-colors hover:border-accent"
     >
       <CoverBox url={coverUrl} title={book.title} size="md" />
       <div className="mt-2">

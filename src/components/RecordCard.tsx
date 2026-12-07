@@ -14,7 +14,7 @@ export default function RecordCard({
   return (
     <Link
       href={`/detail/${record.id}`}
-      className="flex gap-3 items-start rounded border border-line bg-surface px-4 py-3.5 transition-colors hover:border-accent"
+      className="flex gap-3 items-start rounded-lg border border-line bg-surface px-4 py-3.5 shadow-[var(--shadow-card)] transition-colors hover:border-accent"
     >
       <div className="flex-1 min-w-0">
         <div className="flex justify-between items-center mb-2 gap-2">

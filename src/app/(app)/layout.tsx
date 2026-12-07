@@ -3,6 +3,7 @@ import { createClient, getUser } from "@/lib/supabase/server";
 import { computeStreak } from "@/lib/utils";
 import NavSidebar from "@/components/NavSidebar";
 import MobileNav from "@/components/MobileNav";
+import SwipeTabs from "@/components/SwipeTabs";
 
 export default async function AppLayout({ children }: { children: React.ReactNode }) {
   const supabase = await createClient();
@@ -24,7 +25,9 @@ export default async function AppLayout({ children }: { children: React.ReactNod
     <div className="flex min-h-screen">
       <NavSidebar streak={streak} email={user.email ?? ""} />
       <main className="flex-1 px-6 py-8 pb-24 md:pb-10 md:px-10 md:py-10 outline-none">
-        <div className="mx-auto w-full max-w-3xl">{children}</div>
+        <div className="mx-auto w-full max-w-3xl">
+          <SwipeTabs>{children}</SwipeTabs>
+        </div>
       </main>
       <MobileNav />
     </div>
