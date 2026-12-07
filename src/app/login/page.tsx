@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import AuthMark from "@/components/AuthMark";
@@ -85,6 +86,13 @@ export default function LoginPage() {
             </button>
           </form>
         </div>
+
+        <p className="text-sm text-ink-soft text-center mt-5">
+          はじめての人は{" "}
+          <Link href="/signup" className="text-accent font-bold underline underline-offset-2">
+            アカウントを作る
+          </Link>
+        </p>
       </div>
     </div>
   );
